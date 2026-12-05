@@ -1,0 +1,170 @@
+/* Wordkiln — all visual styling.
+ * One job: the look and feel. Warm kiln palette, system fonts only,
+ * no images, no external assets. Layout is tuned for a 1280x480
+ * viewport and stretches gracefully to larger windows.
+ */
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #17100c;
+  --bg2: #241610;
+  --panel: #2b1a12;
+  --panel2: #33200f;
+  --ink: #f6ead6;
+  --ink-dim: #c9ab84;
+  --ember: #ff7a1a;
+  --ember-deep: #d94f04;
+  --amber: #ffb347;
+  --gold: #ffd97a;
+  --good: #7ddf8a;
+  --bad: #ff7b6b;
+  --tile: #3d2417;
+  --tile-edge: #6b4423;
+  --slot: #1d120b;
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(900px 320px at 50% 118%, rgba(255, 122, 26, 0.28), rgba(255, 122, 26, 0) 70%),
+    radial-gradient(700px 260px at 85% -10%, rgba(255, 179, 71, 0.10), rgba(255, 179, 71, 0) 70%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 1060px; margin: 0 auto; padding: 10px 22px 18px; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid #4a2c17; border-radius: 12px;
+  padding: 8px 16px; margin-bottom: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+.brand { font-weight: 900; letter-spacing: 2px; font-size: 20px; color: var(--ink); }
+.brand span { color: var(--ember); }
+.hud-item { display: flex; flex-direction: column; line-height: 1.15; }
+.hud-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--ink-dim); }
+.hud-value { font-size: 17px; font-weight: 800; }
+.hearts { color: #ff6b5e; letter-spacing: 2px; }
+.hud-timer { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.timer-track { width: 180px; height: 10px; background: #160d08; border-radius: 6px; overflow: hidden; border: 1px solid #4a2c17; }
+.timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--amber), var(--ember)); transition: width 0.9s linear; }
+.timer-bar.low { background: linear-gradient(90deg, #ff5b3d, #c81e0e); }
+.icon-btn {
+  background: var(--tile); color: var(--gold); border: 1px solid var(--tile-edge);
+  border-radius: 8px; width: 34px; height: 34px; font-size: 17px; cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--ember); }
+.icon-btn.muted { color: #8a6f52; text-decoration: line-through; }
+
+/* ---------- Screens ---------- */
+.screen { position: relative; }
+.ember-glow {
+  position: absolute; left: 50%; top: 118px; width: 560px; height: 130px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(255, 122, 26, 0.35), rgba(255, 122, 26, 0) 70%);
+  filter: blur(6px); pointer-events: none;
+}
+.title { text-align: center; font-size: 64px; font-weight: 900; letter-spacing: 6px; margin: 6px 0 2px; line-height: 1; }
+.title span { color: var(--ember); text-shadow: 0 0 26px rgba(255, 122, 26, 0.55); }
+.tagline { text-align: center; color: var(--ink-dim); font-size: 17px; margin: 4px 0 16px; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.rule {
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid #4a2c17; border-radius: 12px; padding: 12px 14px;
+  font-size: 13.5px; line-height: 1.5; color: var(--ink);
+}
+.rule-num {
+  width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ember); color: #1d0d02; font-weight: 900; font-size: 14px; margin-bottom: 6px;
+}
+.big-btn {
+  display: block; margin: 6px auto 0; padding: 13px 34px; font-size: 19px; font-weight: 800;
+  color: #1d0d02; background: linear-gradient(180deg, var(--amber), var(--ember));
+  border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.5px;
+  box-shadow: 0 6px 22px rgba(255, 122, 26, 0.35);
+}
+.big-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.big-btn:active { transform: translateY(0); }
+.keys { text-align: center; color: var(--ink-dim); font-size: 12.5px; margin: 12px 0 2px; }
+.keys kbd {
+  background: var(--tile); border: 1px solid var(--tile-edge); border-bottom-width: 2px;
+  border-radius: 5px; padding: 1px 6px; font-family: inherit; color: var(--gold);
+}
+.best { text-align: center; color: var(--gold); font-size: 13px; margin: 4px 0 0; min-height: 16px; }
+
+/* ---------- Play screen ---------- */
+.clue-card {
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid #4a2c17; border-radius: 14px; padding: 12px 20px 10px; margin-bottom: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+.clue-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--ember); font-weight: 800; }
+.clue-text { font-size: 21px; font-weight: 600; margin: 4px 0 4px; line-height: 1.35; }
+.clue-meta { display: flex; gap: 16px; color: var(--ink-dim); font-size: 12.5px; }
+.forge-area { text-align: center; }
+.slots { display: flex; justify-content: center; gap: 10px; min-height: 62px; margin: 2px 0 4px; }
+.slot {
+  min-width: 84px; height: 58px; padding: 0 10px; font-size: 21px; font-weight: 800;
+  color: var(--gold); background: var(--slot); border: 2px dashed #5a3a20; border-radius: 10px; cursor: pointer;
+}
+.slot.filled { border-style: solid; border-color: var(--ember); background: linear-gradient(180deg, #4a2a12, #33200f); box-shadow: 0 0 14px rgba(255, 122, 26, 0.25); }
+.slot.locked { border-color: var(--gold); color: var(--gold); cursor: not-allowed; }
+.slot.solved { border-color: var(--good); color: var(--good); box-shadow: 0 0 16px rgba(125, 223, 138, 0.35); }
+.slot.empty { color: #5a3a20; cursor: default; }
+.feedback { min-height: 22px; margin: 2px 0 8px; font-size: 14.5px; font-weight: 600; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.feedback.info { color: var(--ink-dim); }
+.tray { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; min-height: 54px; }
+.tile {
+  min-width: 76px; height: 50px; padding: 0 12px; font-size: 19px; font-weight: 800;
+  color: var(--ink); background: linear-gradient(180deg, #4d2f1a, var(--tile));
+  border: 1px solid var(--tile-edge); border-bottom-width: 3px; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.tile:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--ember); box-shadow: 0 6px 14px rgba(255, 122, 26, 0.3); }
+.tile:active:not(:disabled) { transform: translateY(0); }
+.tile.used { opacity: 0.28; cursor: default; box-shadow: none; }
+.actions { display: flex; justify-content: center; gap: 10px; }
+.action-btn {
+  padding: 10px 20px; font-size: 15px; font-weight: 700; border-radius: 10px; cursor: pointer;
+  background: var(--tile); color: var(--ink); border: 1px solid var(--tile-edge);
+}
+.action-btn:hover:not(:disabled) { border-color: var(--ember); }
+.action-btn.primary { background: linear-gradient(180deg, var(--amber), var(--ember)); color: #1d0d02; border: none; }
+.action-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ---------- End screen ---------- */
+.end-title { text-align: center; font-size: 34px; margin: 10px 0 2px; }
+.grade {
+  width: 92px; height: 92px; margin: 8px auto; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px; font-weight: 900; color: #1d0d02;
+  background: radial-gradient(circle at 35% 30%, var(--gold), var(--ember));
+  box-shadow: 0 0 34px rgba(255, 122, 26, 0.5);
+}
+.grade-D { background: radial-gradient(circle at 35% 30%, #c9ab84, #8a6f52); box-shadow: none; }
+.end-blurb { text-align: center; color: var(--ink-dim); font-size: 15px; margin: 4px 0 14px; }
+.stats { display: flex; justify-content: center; gap: 14px; margin-bottom: 16px; }
+.stat {
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid #4a2c17; border-radius: 12px; padding: 12px 20px; text-align: center; min-width: 130px;
+}
+.stat-value { display: block; font-size: 26px; font-weight: 900; color: var(--gold); }
+.stat-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ink-dim); }
+
+@media (max-width: 700px) {
+  .title { font-size: 44px; }
+  .rules { grid-template-columns: 1fr; }
+  .hud-timer .timer-track { width: 90px; }
+  .slot { min-width: 60px; font-size: 17px; }
+  .tile { min-width: 60px; font-size: 16px; }
+}

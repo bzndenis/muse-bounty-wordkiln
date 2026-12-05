@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordkiln — Forge Words from Syllables</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ HUD (visible during play) ============ -->
+  <header id="hud" class="hidden">
+    <div class="brand">WORD<span>KILN</span></div>
+    <div class="hud-item"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1/10</span></div>
+    <div class="hud-item"><span class="hud-label">Hearts</span><span id="hud-hearts" class="hud-value hearts">♥♥♥</span></div>
+    <div class="hud-item"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">0</span></div>
+    <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+    <div class="hud-timer">
+      <span id="hud-time" class="hud-value">45s</span>
+      <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+    </div>
+    <button id="mute-btn" class="icon-btn" type="button" title="Mute / unmute sound (M)">♪</button>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <main id="screen-start" class="screen">
+    <div class="ember-glow" aria-hidden="true"></div>
+    <h1 class="title">WORD<span>KILN</span></h1>
+    <p class="tagline">The kiln is hot. The riddle is lit. Forge the word it describes.</p>
+
+    <div class="rules">
+      <div class="rule">
+        <div class="rule-num">1</div>
+        <div><strong>Read the riddle.</strong> Each round the kiln shows a clue for one hidden word.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">2</div>
+        <div><strong>Forge it from syllables.</strong> Click the glowing tiles in the right order to build the word. Click a filled slot to take a tile back. Decoy syllables are mixed in — they look right, but they don't belong.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-num">3</div>
+        <div><strong>Beat the heat.</strong> 45 seconds per round, 3 hearts, 10 rounds. A correct word scores 100 points, plus a speed bonus and a streak bonus. A wrong word costs a heart and the kiln reveals the first syllable. Stuck? A hint (−25 pts) locks the next syllable in place.</div>
+      </div>
+    </div>
+
+    <button id="start-btn" class="big-btn" type="button">Light the Kiln — Play</button>
+    <p class="keys">Keys: <kbd>1</kbd>–<kbd>9</kbd> pick a tile · <kbd>Backspace</kbd> take back · <kbd>Enter</kbd> forge · <kbd>H</kbd> hint · <kbd>M</kbd> mute</p>
+    <p id="best-score" class="best"></p>
+  </main>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <main id="screen-play" class="screen hidden">
+    <section class="clue-card">
+      <div class="clue-label">The kiln asks…</div>
+      <p id="clue-text" class="clue-text"></p>
+      <div class="clue-meta"><span id="clue-syllables"></span><span id="clue-tier"></span></div>
+    </section>
+
+    <section class="forge-area">
+      <div id="slots" class="slots" aria-label="Your word"></div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div id="tray" class="tray" aria-label="Syllable tiles"></div>
+      <div class="actions">
+        <button id="forge-btn" class="action-btn primary" type="button">Forge it! (Enter)</button>
+        <button id="hint-btn" class="action-btn" type="button">Hint −25 (H)</button>
+        <button id="clear-btn" class="action-btn" type="button">Clear</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ END SCREEN ============ -->
+  <main id="screen-end" class="screen hidden">
+    <h2 id="end-title" class="end-title">The Kiln Cools</h2>
+    <div id="end-grade" class="grade">A</div>
+    <p id="end-blurb" class="end-blurb"></p>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" id="stat-score">0</span><span class="stat-label">Score</span></div>
+      <div class="stat"><span class="stat-value" id="stat-correct">0/10</span><span class="stat-label">Words forged</span></div>
+      <div class="stat"><span class="stat-value" id="stat-streak">0</span><span class="stat-label">Best streak</span></div>
+      <div class="stat"><span class="stat-value" id="stat-accuracy">0%</span><span class="stat-label">First-try accuracy</span></div>
+    </div>
+    <button id="again-btn" class="big-btn" type="button">Play Again</button>
+    <p class="best" id="end-best"></p>
+  </main>
+
+</div>
+<script src="js/words.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
